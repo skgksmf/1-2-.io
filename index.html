@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>우리반 1인1역 — 한 달 청소구역</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dongle:wght@400;700&family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="classroom" aria-hidden="true">
+    <div class="sky">
+      <span class="sun"></span>
+      <span class="sparkle s1">✦</span>
+      <span class="sparkle s2">♡</span>
+      <span class="sparkle s3">★</span>
+    </div>
+    <div class="window-row">
+      <div class="window"><span class="cloud c1"></span><span class="cloud c2"></span></div>
+      <div class="window"><span class="cloud c3"></span></div>
+      <div class="window"><span class="cloud c4"></span><span class="cloud c5"></span></div>
+    </div>
+    <div class="wall">
+      <div class="deco-plant left"></div>
+      <div class="deco-plant right"></div>
+    </div>
+    <div class="floor"></div>
+    <div class="students-scene" id="studentsScene"></div>
+  </div>
+
+  <main class="app">
+    <header class="board">
+      <div class="board-frame">
+        <p class="board-label">✿ 우리 반 교실 ✿</p>
+        <h1>1인 1역</h1>
+        <p class="board-sub">한 달 청소구역, 귀엽게 정해 볼까요?</p>
+        <div class="chalk-dust"></div>
+      </div>
+    </header>
+
+    <section class="panel month-bar" aria-label="배정 월 선택">
+      <label class="month-label" for="monthInput">
+        <span class="month-emoji" aria-hidden="true">📅</span>
+        배정 월
+      </label>
+      <input type="month" id="monthInput" />
+      <p class="month-hint" id="monthHint"></p>
+    </section>
+
+    <section class="panel setup" aria-label="학생과 구역 설정">
+      <div class="desk-block">
+        <h2><span class="num">1</span> 친구들 이름</h2>
+        <form id="studentForm" class="input-row">
+          <input type="text" id="studentInput" placeholder="예: 김민수" maxlength="12" autocomplete="off" />
+          <button type="submit" class="btn btn-primary">추가</button>
+        </form>
+        <ul id="studentList" class="chip-list"></ul>
+        <p class="hint">여러 명은 쉼표로 · <button type="button" class="link-btn" id="sampleStudents">예시 넣기</button></p>
+      </div>
+
+      <div class="desk-block">
+        <h2><span class="num">2</span> 청소구역 · 역할</h2>
+        <form id="roleForm" class="input-row">
+          <input type="text" id="roleInput" placeholder="예: 칠판 닦기" maxlength="20" autocomplete="off" />
+          <button type="submit" class="btn btn-primary">추가</button>
+        </form>
+        <ul id="roleList" class="chip-list"></ul>
+        <p class="hint">역할이 적어도 괜찮아요 · <button type="button" class="link-btn" id="sampleRoles">기본 구역</button></p>
+      </div>
+    </section>
+
+    <section class="panel action" aria-label="배정하기">
+      <button type="button" id="assignBtn" class="btn btn-assign">
+        <span class="btn-icon" aria-hidden="true">🎲</span>
+        이번 달 1인1역 정하기
+      </button>
+      <p class="action-note">친구마다 <strong>역할 1개</strong> · <strong>한 달</strong> 기준으로 배정돼요</p>
+    </section>
+
+    <section class="panel results" id="resultsPanel" hidden>
+      <div class="results-head">
+        <div>
+          <h2 id="resultsTitle">이번 달 배정 결과</h2>
+          <p class="results-meta" id="resultsMeta"></p>
+        </div>
+        <div class="view-toggle" role="group" aria-label="보기 전환">
+          <button type="button" class="toggle active" data-view="byStudent">친구별</button>
+          <button type="button" class="toggle" data-view="byRole">구역별</button>
+        </div>
+      </div>
+      <div id="resultByStudent" class="result-grid"></div>
+      <div id="resultByRole" class="result-grid" hidden></div>
+      <div class="results-actions">
+        <button type="button" id="reshuffleBtn" class="btn btn-secondary">다시 섞기</button>
+        <button type="button" id="saveBtn" class="btn btn-save">저장하기</button>
+        <button type="button" id="downloadBtn" class="btn btn-secondary">파일로 받기</button>
+        <button type="button" id="printBtn" class="btn btn-secondary">인쇄하기</button>
+      </div>
+      <p class="save-toast" id="saveToast" hidden>저장했어요! ♡</p>
+    </section>
+
+    <section class="panel history" aria-label="저장된 결과">
+      <div class="desk-block history-block">
+        <h2><span class="num">★</span> 저장된 한 달 결과</h2>
+        <ul id="historyList" class="history-list"></ul>
+        <p class="hint" id="historyEmpty">아직 저장된 달이 없어요. 배정 후 「저장하기」를 눌러 주세요.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>학급 운영용 · 한 달 결과는 이 기기에 저장돼요</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
